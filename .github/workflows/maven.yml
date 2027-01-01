@@ -1,5 +1,4 @@
 
-
 name: Build YuNextPTVIP
 
 on:
@@ -25,11 +24,14 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Check project files
-        run: ls -la
+      - name: Check pom.xml
+        run: |
+          pwd
+          ls -la
+          find . -name pom.xml
 
       - name: Build YuNextPTVIP
-        run: mvn -B clean package
+        run: mvn -B clean package -f pom.xml
 
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
